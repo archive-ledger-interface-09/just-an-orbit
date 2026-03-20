@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Little Orbit</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --panel: rgba(255,255,255,0.06);
+      --text: #eef2f7;
+      --muted: #9aa6b2;
+      --accent: #9fe3b0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(159,227,176,0.12), transparent 25%),
+        radial-gradient(circle at 80% 30%, rgba(255,255,255,0.07), transparent 20%),
+        linear-gradient(180deg, #0b0d10, var(--bg));
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      width: min(640px, calc(100vw - 32px));
+      padding: 32px;
+      border-radius: 24px;
+      background: var(--panel);
+      border: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      letter-spacing: 0.04em;
+    }
+
+    p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 1rem;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 18px rgba(159,227,176,0.8);
+      margin: 0 auto 18px;
+      animation: pulse 2.2s infinite ease-in-out;
+    }
+
+    .hidden-link {
+      position: fixed;
+      left: 24px;
+      top: 24px;
+      font-size: 11px;
+      color: rgba(255,255,255,0.24);
+      text-decoration: none;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      transition: color 0.2s ease, transform 0.2s ease;
+      user-select: none;
+      z-index: 20;
+      padding: 4px 6px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.05);
+      white-space: nowrap;
+    }
+
+    .hidden-link:hover {
+      color: rgba(255,255,255,0.62);
+      transform: scale(1.04);
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.75; }
+      50% { transform: scale(1.4); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="dot"></div>
+    <h1>Little Orbit</h1>
+    <p>
+      A tiny page drifting in the dark. Nothing much to find here unless somebody knows where to look.
+    </p>
+  </main>
+
+  <a
+    class="hidden-link"
+    id="floatingLink"
+    href="https://open.spotify.com/playlist/7zmj5NnzoAD1nuw2eCwRfI?si=0470c5ed616a4379"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Hidden playlist link"
+    title="look closer"
+  >look closer</a>
+
+  <script>
+    (function () {
+      const link = document.getElementById('floatingLink');
+      let x = 24;
+      let y = 24;
+      let dx = 1.1;
+      let dy = 0.9;
+
+      function animate() {
+        const rect = link.getBoundingClientRect();
+        const maxX = window.innerWidth - rect.width - 8;
+        const maxY = window.innerHeight - rect.height - 8;
+
+        x += dx;
+        y += dy;
+
+        if (x <= 8 || x >= maxX) {
+          dx *= -1;
+          x = Math.max(8, Math.min(x, maxX));
+        }
+
+        if (y <= 8 || y >= maxY) {
+          dy *= -1;
+          y = Math.max(8, Math.min(y, maxY));
+        }
+
+        link.style.left = `${x}px`;
+        link.style.top = `${y}px`;
+        requestAnimationFrame(animate);
+      }
+
+      requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+</html>
